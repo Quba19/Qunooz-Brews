@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Vintage Café Reading Corner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#241710"/>
+      <stop offset="55%" stop-color="#3B2318"/>
+      <stop offset="100%" stop-color="#1A100B"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="68%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#F5D399" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#B78350" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#241710" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <rect width="800" height="560" fill="url(#lampGlow)"/>
+  <!-- Bookshelf Frame -->
+  <rect x="60" y="45" width="380" height="450" rx="8" fill="#1E120C" stroke="#B78350" stroke-width="3"/>
+  <rect x="76" y="150" width="348" height="14" fill="#4B2E24"/>
+  <rect x="76" y="270" width="348" height="14" fill="#4B2E24"/>
+  <rect x="76" y="390" width="348" height="14" fill="#4B2E24"/>
+  <!-- Shelf 1 Books -->
+  <g>
+    <rect x="92" y="72" width="28" height="78" rx="2" fill="#8A4B32"/>
+    <rect x="122" y="82" width="22" height="68" rx="2" fill="#B78350"/>
+    <rect x="146" y="66" width="30" height="84" rx="2" fill="#5A372A"/>
+    <rect x="178" y="78" width="24" height="72" rx="2" fill="#DCCBB5"/>
+    <rect x="205" y="70" width="26" height="80" rx="2" fill="#4B2E24"/>
+    <rect x="234" y="86" width="22" height="64" rx="2" fill="#9E623D"/>
+    <rect x="275" y="74" width="26" height="76" rx="2" fill="#6E4433" transform="rotate(-8 288 112)"/>
+    <rect x="315" y="68" width="30" height="82" rx="2" fill="#B78350"/>
+    <rect x="348" y="78" width="28" height="72" rx="2" fill="#3B2318"/>
+    <rect x="378" y="74" width="24" height="76" rx="2" fill="#C9A886"/>
+  </g>
+  <!-- Shelf 2 Books -->
+  <g>
+    <rect x="92" y="184" width="32" height="86" rx="2" fill="#543326"/>
+    <rect x="128" y="192" width="24" height="78" rx="2" fill="#DCCBB5"/>
+    <rect x="155" y="178" width="28" height="92" rx="2" fill="#8C583A"/>
+    <rect x="186" y="196" width="22" height="74" rx="2" fill="#3E251A"/>
+    <rect x="212" y="182" width="30" height="88" rx="2" fill="#B78350"/>
+    <rect x="246" y="190" width="26" height="80" rx="2" fill="#6B4230"/>
+    <rect x="292" y="185" width="28" height="85" rx="2" fill="#A06B43"/>
+    <rect x="324" y="176" width="30" height="94" rx="2" fill="#4B2E24"/>
+    <rect x="358" y="192" width="28" height="78" rx="2" fill="#C9A886"/>
+  </g>
+  <!-- Shelf 3 Books + Open Book -->
+  <g>
+    <rect x="92" y="302" width="28" height="88" rx="2" fill="#B78350"/>
+    <rect x="124" y="314" width="26" height="76" rx="2" fill="#4B2E24"/>
+    <rect x="154" y="308" width="30" height="82" rx="2" fill="#7D4C35"/>
+    <rect x="188" y="318" width="24" height="72" rx="2" fill="#DCCBB5"/>
+    <rect x="240" y="368" width="120" height="22" rx="3" fill="#F5EBDD"/>
+    <rect x="250" y="346" width="100" height="22" rx="3" fill="#B78350"/>
+  </g>
+  <!-- Brass Reading Lamp -->
+  <path d="M550 495 L550 220 Q550 170 600 170 L620 170" fill="none" stroke="#B78350" stroke-width="6" stroke-linecap="round"/>
+  <rect x="515" y="490" width="70" height="12" rx="6" fill="#B78350"/>
+  <path d="M585 170 L665 170 L682 215 L568 215 Z" fill="#D49E66"/>
+  <!-- Side Table & Steaming Coffee Cup -->
+  <rect x="595" y="355" width="140" height="14" rx="6" fill="#4B2E24" stroke="#B78350" stroke-width="2"/>
+  <rect x="658" y="369" width="14" height="128" fill="#3B2318"/>
+  <rect x="625" y="492" width="80" height="10" rx="5" fill="#4B2E24"/>
+  <!-- Cup -->
+  <ellipse cx="665" cy="355" rx="38" ry="8" fill="#DCCBB5"/>
+  <path d="M636 312 L694 312 L686 350 Q665 358 644 350 Z" fill="#F5EBDD"/>
+  <path d="M692 320 Q710 320 710 333 Q710 344 690 344" fill="none" stroke="#F5EBDD" stroke-width="5"/>
+  <ellipse cx="665" cy="312" rx="29" ry="6" fill="#4B2E24"/>
+  <!-- Steam -->
+  <path d="M652 296 Q644 276 656 258 Q666 242 656 226" fill="none" stroke="#F5EBDD" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M674 294 Q684 274 672 256 Q662 238 674 222" fill="none" stroke="#F5EBDD" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <!-- Open Book on table -->
+  <path d="M470 430 Q510 412 550 428 Q590 412 630 430 L620 468 Q585 452 550 468 Q515 452 480 468 Z" fill="#F5EBDD" stroke="#B78350" stroke-width="2"/>
+</svg>

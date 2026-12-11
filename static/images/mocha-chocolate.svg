@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Belgian Dark Mocha and Hot Chocolate">
+  <defs>
+    <linearGradient id="bgMocha" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#241710"/>
+      <stop offset="100%" stop-color="#3E2318"/>
+    </linearGradient>
+    <radialGradient id="cocoaGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#B78350" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#241710" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bgMocha)"/>
+  <rect width="640" height="480" fill="url(#cocoaGlow)"/>
+  <!-- Saucer -->
+  <ellipse cx="320" cy="390" rx="165" ry="30" fill="#DCCBB5"/>
+  <ellipse cx="320" cy="386" rx="130" ry="20" fill="#C6B196"/>
+  <!-- Vintage Ceramic Mug -->
+  <path d="M210 190 L430 190 L405 365 Q320 398 235 365 Z" fill="#F5EBDD"/>
+  <path d="M425 220 Q482 220 482 275 Q482 325 415 325" fill="none" stroke="#F5EBDD" stroke-width="18" stroke-linecap="round"/>
+  <!-- Rich Mocha Top -->
+  <ellipse cx="320" cy="190" rx="110" ry="28" fill="#3B1D13" stroke="#DCCBB5" stroke-width="5"/>
+  <!-- Velvety Foam & Chocolate Swirl -->
+  <ellipse cx="320" cy="190" rx="92" ry="21" fill="#6E3E2A"/>
+  <path d="M260 190 Q290 176 320 190 Q350 204 380 190" fill="none" stroke="#F5EBDD" stroke-width="5" stroke-linecap="round"/>
+  <path d="M278 183 Q320 198 362 183" fill="none" stroke="#241710" stroke-width="4" stroke-linecap="round"/>
+  <!-- Chocolate Shavings -->
+  <rect x="295" y="176" width="12" height="5" rx="2" fill="#241710" transform="rotate(20 301 178)"/>
+  <rect x="330" y="182" width="14" height="5" rx="2" fill="#241710" transform="rotate(-15 337 184)"/>
+  <rect x="310" y="192" width="11" height="5" rx="2" fill="#B78350" transform="rotate(12 315 194)"/>
+  <!-- Steam -->
+  <path d="M285 148 Q272 118 292 94 Q306 74 290 52" fill="none" stroke="#F5EBDD" stroke-opacity="0.5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M342 146 Q358 116 338 92 Q324 72 340 48" fill="none" stroke="#F5EBDD" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round"/>
+</svg>
