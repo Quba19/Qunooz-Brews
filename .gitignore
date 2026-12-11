@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+.env.local
+
+# Local SQLite Runtime Database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Python Caches & Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editor / Accidental Explorer Copies
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+* - Copy*
+*- Copy*
