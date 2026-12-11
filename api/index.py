@@ -1,11 +1,9 @@
-import os
 import shutil
 from pathlib import Path
 from app import CoffeeCornerHandler
 from backend.config import settings
 from backend.db import init_db
 
-# Vercel mein sirf /tmp folder mein database likha ja sakta hai
 tmp_db = Path("/tmp/coffee_corner.db")
 if hasattr(settings, "DB_PATH"):
     orig_db = Path(settings.DB_PATH)
@@ -17,4 +15,16 @@ init_db()
 
 
 class handler(CoffeeCornerHandler):
-    pass
+    def _fix_path(self) -> None:
+        if self.path == "/api/index":
+            self.path = "/"
+        elif self.path.startswith("/api/index?"):
+            self.path = "/" + self.path[len("/api/index"):]
+
+    def do_GET(self) -> None:
+        self._fix_path()
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        self._fix_path()
+        super().do_POST()
