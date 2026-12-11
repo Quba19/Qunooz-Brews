@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE COFFEE CORNER — Smart Vintage Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- University Demo Mode Top Ribbon -->
+  <div id="demo-ribbon" class="demo-ribbon" hidden>
+    <div class="container demo-ribbon-inner">
+      <div class="demo-ribbon-left">
+        <span class="demo-pill">AI PROJECT DEMO MODE</span>
+        <span id="demo-ribbon-text">Simulate table QR scanning, 2-in-1 cup ordering, Gemini/Rule-Based AI &amp; live admin updates.</span>
+      </div>
+      <div class="demo-ribbon-actions">
+        <button class="btn-chip" id="btn-open-qr-sim">Simulate Table QR</button>
+        <button class="btn-chip" id="btn-quick-demo-cust">Demo Customer</button>
+        <button class="btn-chip" id="btn-quick-demo-admin">Demo Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Ready-for-Pickup Notification Banner -->
+  <div id="ready-alert-banner" class="ready-alert-banner" hidden>
+    <div class="container ready-alert-inner">
+      <div>
+        <strong>Order <span id="ready-alert-code"></span>:</strong>
+        Your coffee is ready! Please collect your order from the counter.
+      </div>
+      <div class="ready-alert-actions">
+        <button class="btn-light-sm" id="btn-view-ready-order">Track Order</button>
+        <button class="btn-icon-close" id="btn-dismiss-ready-alert" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#/" class="brand-logo" data-route="/">
+        <span class="brand-crest" aria-hidden="true">☕</span>
+        <span>
+          <strong id="nav-cafe-name">THE COFFEE CORNER</strong>
+          <small id="nav-cafe-tagline">Vintage Soul · Smart Brewing</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#/" class="nav-link" data-route="/">Home</a>
+        <a href="#/menu" class="nav-link" data-route="/menu">Menu</a>
+        <a href="#/signature-cup" class="nav-link nav-highlight" data-route="/signature-cup">2-in-1 Cup</a>
+        <a href="#/ai-assistant" class="nav-link" data-route="/ai-assistant">AI Barista</a>
+        <a href="#/experience" class="nav-link" data-route="/experience">Café Experience</a>
+        <a href="#/track" class="nav-link" data-route="/track">Track Order</a>
+        <a href="#/loyalty" class="nav-link" data-route="/loyalty">Loyalty</a>
+        <a href="#/contact" class="nav-link" data-route="/contact">Contact</a>
+        <a href="#/admin" class="nav-link nav-admin" id="nav-admin-link" data-route="/admin" hidden>Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="table-badge-btn" id="btn-table-indicator" title="Active Table QR">
+          <span class="dot"></span>
+          <span id="table-badge-label">Scan Table QR</span>
+        </button>
+
+        <button class="btn-cart" id="btn-open-cart" aria-label="Open shopping cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cart-count-badge">0</span>
+        </button>
+
+        <a href="#/account" class="btn-account" id="btn-nav-account" data-route="/account">Sign In</a>
+
+        <button class="mobile-menu-toggle" id="btn-mobile-menu" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Mount -->
+  <main id="app-root" class="app-root"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-brand" id="footer-cafe-name">THE COFFEE CORNER</h3>
+        <p class="footer-desc">
+          A vintage coffeehouse experience reimagined with an interactive 2-in-1 stacked coffee cup,
+          QR table ordering, digital loyalty rewards, and intelligent AI coffee curation.
+        </p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#/menu">Digital Coffee Menu</a></li>
+          <li><a href="#/signature-cup">Signature 2-in-1 Cup</a></li>
+          <li><a href="#/ai-assistant">AI Coffee Assistant</a></li>
+          <li><a href="#/experience">Vintage Café Experience</a></li>
+          <li><a href="#/loyalty">Digital Loyalty Card</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit &amp; Hours</h4>
+        <p id="footer-address">24-B Heritage Arcade, Gulberg III, Lahore</p>
+        <p id="footer-hours">Mon - Thu: 8:00 AM - 11:30 PM</p>
+        <p id="footer-phone">+92 300 555 0194</p>
+      </div>
+      <div>
+        <h4>Smart Ordering</h4>
+        <p>Seated at a café table? Simulate or scan your table QR code to bind orders directly to your seat.</p>
+        <button class="btn-outline-cream" id="footer-qr-btn">Table QR Simulator</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 <span id="footer-copy-name">THE COFFEE CORNER</span>. University Artificial Intelligence Capstone Project.</span>
+      <span id="footer-ai-badge">AI Engine Ready</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <h3>Your Coffee Order</h3>
+          <p class="cart-table-pill" id="cart-table-pill">Takeaway / Counter Pickup</p>
+        </div>
+        <button class="btn-icon-close dark" id="btn-close-cart" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-body" id="cart-items-container"></div>
+      <div class="cart-footer" id="cart-footer"></div>
+    </div>
+  </aside>
+
+  <!-- Generic Modal Container -->
+  <div id="modal-root" class="modal-root" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
