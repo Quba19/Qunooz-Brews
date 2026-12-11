@@ -28,3 +28,15 @@ class handler(CoffeeCornerHandler):
     def do_POST(self) -> None:
         self._fix_path()
         super().do_POST()
+
+    def do_PUT(self) -> None:
+        self._fix_path()
+        super().do_PUT()
+
+    def do_PATCH(self) -> None:
+        self._fix_path()
+        super().do_PATCH()
+
+    def do_DELETE(self) -> None:
+        self._fix_path()
+        super().do_DELETE()
