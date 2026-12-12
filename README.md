@@ -1,4 +1,4 @@
-# THE COFFEE CORNER — AI-Powered Smart Vintage Café
+# Qunooz-Brews — AI-Powered Smart Vintage Café
 
 A full-stack, zero-setup smart café web application built for a university Artificial Intelligence capstone project. It blends a warm vintage coffeehouse aesthetic (`#241710` Espresso Brown, `#4B2E24` Coffee Brown, `#F5EBDD` Cream, `#B78350` Caramel, `#DCCBB5` Beige; `Playfair Display` + `Poppins`) with a custom **2-in-1 Stacked Coffee Cup Builder**, **Table-Specific QR Ordering**, **8-Stamp Digital Loyalty Rewards**, **Google Gemini AI / Rule-Based Coffee Assistant**, and **AI Business Analytics**.
 

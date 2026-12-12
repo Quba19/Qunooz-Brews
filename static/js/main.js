@@ -28,6 +28,8 @@ import {
 
 let activeRouteCleanup = null;
 let globalOrderUnsub = null;
+let globalOrderPollTimer = null;
+let revealObserver = null;
 
 function openCartDrawer() {
   document.getElementById('cart-drawer').classList.add('open');
@@ -55,12 +57,21 @@ function startGlobalOrderWatch(orderCode) {
     globalOrderUnsub();
     globalOrderUnsub = null;
   }
+  if (globalOrderPollTimer) {
+    clearInterval(globalOrderPollTimer);
+    globalOrderPollTimer = null;
+  }
   if (!orderCode) return;
-  apiRequest(`/api/orders/track/${encodeURIComponent(orderCode)}`)
-    .then((res) => {
-      if (res.order.status === 'Ready for Pickup') showReadyBanner(res.order);
-    })
-    .catch(() => {});
+
+  const checkOrderStatus = () =>
+    apiRequest(`/api/orders/track/${encodeURIComponent(orderCode)}`)
+      .then((res) => {
+        if (res.order.status === 'Ready for Pickup') showReadyBanner(res.order);
+      })
+      .catch(() => {});
+
+  checkOrderStatus();
+  globalOrderPollTimer = setInterval(checkOrderStatus, 12000);
 
   globalOrderUnsub = subscribeOrderEvents(orderCode, (updated) => {
     if (updated.status === 'Ready for Pickup') {
@@ -131,7 +142,7 @@ function openQrSimulatorModal() {
 
 function syncChrome() {
   const cfg = state.settings || {};
-  const cafeName = cfg.cafe_name || 'THE COFFEE CORNER';
+  const cafeName = cfg.cafe_name || 'Qunooz-Brews';
   document.title = `${cafeName} — Smart Vintage Café`;
 
   const navName = document.getElementById('nav-cafe-name');
@@ -191,6 +202,51 @@ function syncChrome() {
   if (document.getElementById('cart-drawer')?.classList.contains('open')) {
     renderCartDrawer(() => startGlobalOrderWatch(state.activeOrderCode));
   }
+}
+
+function triggerPageAnimations(root) {
+  root.classList.remove('route-enter');
+  void root.offsetWidth;
+  root.classList.add('route-enter');
+
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+
+  const targets = root.querySelectorAll(
+    '.anim-reveal, .section-header, .coffee-card, .corner-card, .card-box, .loyalty-card-visual, .qr-card, .cup-stage, .builder-panel'
+  );
+
+  root.querySelectorAll('.anim-stagger').forEach((grid) => {
+    Array.from(grid.children).forEach((child, idx) => {
+      child.style.setProperty('--stagger-delay', `${Math.min(idx * 75, 450)}ms`);
+    });
+  });
+
+  if (typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay;
+          if (delay) entry.target.style.setProperty('--stagger-delay', `${delay}ms`);
+          entry.target.classList.add('is-visible');
+          revealObserver?.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  targets.forEach((el) => {
+    el.classList.add('qb-reveal-target');
+    revealObserver.observe(el);
+  });
 }
 
 function renderRoute() {
@@ -256,6 +312,7 @@ function renderRoute() {
     return;
   }
 
+  triggerPageAnimations(root);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

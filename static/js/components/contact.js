@@ -19,12 +19,12 @@ export function renderContactPage(root) {
           <div class="two-col" style="margin-bottom:44px;">
             <div class="card-box">
               <span class="eyebrow">Our Location</span>
-              <h3>${escapeHtml(state.settings.cafe_name || 'THE COFFEE CORNER')}</h3>
+              <h3>${escapeHtml(state.settings.cafe_name || 'Qunooz-Brews')}</h3>
               <p><strong>Address:</strong> ${escapeHtml(state.settings.address || '24-B Heritage Arcade, Gulberg III, Lahore')}</p>
               <p><strong>Opening Hours:</strong> ${escapeHtml(state.settings.opening_hours || '8:00 AM - 11:30 PM')}</p>
               <p><strong>Phone:</strong> ${escapeHtml(state.settings.phone || '+92 300 555 0194')}</p>
-              <p><strong>Email:</strong> ${escapeHtml(state.settings.email || 'hello@thecoffeecorner.pk')}</p>
-              <p><strong>Instagram:</strong> ${escapeHtml(state.settings.instagram || '@thecoffeecorner.pk')}</p>
+              <p><strong>Email:</strong> ${escapeHtml(state.settings.email || 'hello@qunooz-brews.pk')}</p>
+              <p><strong>Instagram:</strong> ${escapeHtml(state.settings.instagram || '@qunooz.brews')}</p>
 
               <div style="background:#EFE3D1;border:1px dashed var(--caramel);border-radius:12px;padding:16px;margin-top:16px;">
                 <strong>Vintage Café Zones Ready for You:</strong>

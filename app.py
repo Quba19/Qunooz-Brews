@@ -1,4 +1,4 @@
-"""THE COFFEE CORNER - Smart Vintage Café Web Server.
+"""Qunooz-Brews - Smart Vintage Café Web Server.
 
 Zero-dependency Python 3.12 full-stack server providing:
 - REST API endpoints (/api/*)
@@ -34,8 +34,9 @@ class CoffeeCornerHandler(BaseHTTPRequestHandler):
         print(f"[TCC] {self.address_string()} - {format % args}")
 
     def _host_origin(self) -> str:
-        host = self.headers.get("Host") or f"{settings.HOST}:{settings.PORT}"
-        return f"http://{host}"
+        proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
+        host = self.headers.get("X-Forwarded-Host") or self.headers.get("Host") or f"{settings.HOST}:{settings.PORT}"
+        return f"{proto}://{host}"
 
     def _send_bytes(
         self,
@@ -43,11 +44,14 @@ class CoffeeCornerHandler(BaseHTTPRequestHandler):
         data: bytes,
         content_type: str,
         cookies: list[str] | None = None,
+        cache_control: str | None = None,
     ) -> None:
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        if cache_control:
+            self.send_header("Cache-Control", cache_control)
         if cookies:
             for c in cookies:
                 self.send_header("Set-Cookie", c)
@@ -91,7 +95,11 @@ class CoffeeCornerHandler(BaseHTTPRequestHandler):
 
     def _serve_static(self, raw_path: str) -> None:
         parsed = urlparse(raw_path).path
-        if parsed == "/" or not parsed.startswith("/static/"):
+        cache_control: str | None = None
+        if parsed == "/favicon.ico":
+            target = settings.STATIC_DIR / "images" / "logo.svg"
+            cache_control = "public, max-age=3600"
+        elif parsed == "/" or not parsed.startswith("/static/"):
             target = settings.STATIC_DIR / "index.html"
         else:
             rel = parsed[len("/static/"):]
@@ -103,9 +111,10 @@ class CoffeeCornerHandler(BaseHTTPRequestHandler):
                 else:
                     self._send_bytes(404, b"Not Found", "text/plain")
                     return
+            cache_control = "public, max-age=3600"
         data = target.read_bytes()
         mime, _ = mimetypes.guess_type(str(target))
-        self._send_bytes(200, data, mime or "application/octet-stream")
+        self._send_bytes(200, data, mime or "application/octet-stream", cache_control=cache_control)
 
     def do_GET(self) -> None:  # noqa: N802
         parsed_path = urlparse(self.path).path
@@ -140,7 +149,7 @@ def run_server(host: str | None = None, port: int | None = None) -> None:
     bind_host = host or settings.HOST
     bind_port = port if port is not None else settings.PORT
     server = ThreadingHTTPServer((bind_host, bind_port), CoffeeCornerHandler)
-    print(f"THE COFFEE CORNER running at http://{bind_host}:{bind_port}")
+    print(f"Qunooz-Brews running at http://{bind_host}:{bind_port}")
     print(f"Gemini AI configured: {settings.gemini_configured} | Demo Mode: {settings.DEMO_MODE}")
     try:
         server.serve_forever()

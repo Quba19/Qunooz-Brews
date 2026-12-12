@@ -219,7 +219,7 @@ def recommend_coffee(conn: sqlite3.Connection, prefs: dict[str, Any]) -> dict[st
             for r in recommendations
         ]
         gemini_prompt = (
-            "You are the head AI barista at THE COFFEE CORNER, a luxury vintage café in Lahore.\n"
+            "You are the head AI barista at Qunooz-Brews, a luxury vintage café in Lahore.\n"
             f"Customer preferences: {json.dumps(prefs)}\n"
             f"Top matched real menu items (use ONLY these exact product_id values): {json.dumps(menu_brief)}\n"
             "Return valid JSON with keys:\n"
@@ -391,7 +391,7 @@ def compute_business_analytics(conn: sqlite3.Connection, scope: str = "all") -> 
             "peak_hour": peak_hour_label,
         }
         prompt = (
-            "You are an AI retail coffee analyst for THE COFFEE CORNER.\n"
+            "You are an AI retail coffee analyst for Qunooz-Brews.\n"
             f"Analyze ONLY these exact database-computed metrics (do not invent any numbers): {json.dumps(metrics_snapshot)}\n"
             'Return JSON with key "insights": an array of 4 concise, actionable business insight strings.'
         )

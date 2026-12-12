@@ -1,7 +1,1 @@
-flask
-flask-cors
-python-dotenv
-google-generativeai
-qrcode
-pillow
-gunicorn
+# Pure Python 3.12+ standard library backend (zero third-party runtime dependencies required).

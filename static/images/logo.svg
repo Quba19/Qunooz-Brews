@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="qbGold" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5B982"/>
+      <stop offset="55%" stop-color="#B78350"/>
+      <stop offset="100%" stop-color="#7D4E2D"/>
+    </linearGradient>
+    <linearGradient id="qbEspresso" x1="32" y1="48" x2="90" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C2318"/>
+      <stop offset="100%" stop-color="#1A0F0A"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Crest Ring -->
+  <circle cx="64" cy="64" r="60" fill="url(#qbEspresso)" stroke="url(#qbGold)" stroke-width="4"/>
+  <circle cx="64" cy="64" r="53" stroke="#F5EBDD" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+  <!-- Rising Steam Curls -->
+  <path d="M47 41 C43 34, 51 28, 46 21" stroke="#F5EBDD" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M62 39 C58 31, 67 25, 61 17" stroke="url(#qbGold)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M77 41 C73 34, 81 28, 76 21" stroke="#F5EBDD" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Cup Handle -->
+  <path d="M88 55 H95 C102.5 55 106 60.5 106 66.5 C106 72.5 101.5 78 94 78 H86" stroke="url(#qbGold)" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Cup Body -->
+  <path d="M32 50 H89 V69 C89 84.5 77 95 60.5 95 C44 95 32 84.5 32 69 V50 Z" fill="url(#qbGold)"/>
+  <!-- Inner Crema Rim -->
+  <ellipse cx="60.5" cy="50" rx="28.5" ry="5.5" fill="#F5EBDD"/>
+  <ellipse cx="60.5" cy="50.5" rx="23" ry="3.4" fill="#4B2E24"/>
+
+  <!-- Subtle Coffee Bean Emblem on Cup -->
+  <ellipse cx="60.5" cy="72" rx="6.5" ry="9" transform="rotate(-18 60.5 72)" fill="#241710"/>
+  <path d="M58.5 64 C61 69, 60 75, 62.5 80" stroke="#F5EBDD" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Saucer -->
+  <path d="M25 99 H96 C92 104.5 79 107.5 60.5 107.5 C42 107.5 29 104.5 25 99 Z" fill="#F5EBDD" fill-opacity="0.92"/>
+</svg>

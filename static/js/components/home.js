@@ -8,14 +8,14 @@ import { renderSignatureCupBuilder } from './signatureCup.js';
 export function renderHomePage(root, { openQrSimulator, openCart }) {
   const bestsellers = state.products.filter((p) => p.is_bestseller && p.is_available).slice(0, 4);
   const reviews = state.feedback.slice(0, 3);
-  const cafeName = state.settings.cafe_name || 'THE COFFEE CORNER';
+  const cafeName = state.settings.cafe_name || 'Qunooz-Brews';
 
   root.innerHTML = `
     <!-- 1. Hero Section -->
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy anim-reveal">
           <span class="eyebrow">${escapeHtml(cafeName)} · Smart Vintage Coffeehouse</span>
           <h1>A Different Kind of Coffee Experience.</h1>
           <p class="hero-lead">
@@ -34,7 +34,7 @@ export function renderHomePage(root, { openQrSimulator, openCart }) {
           </div>
         </div>
 
-        <div class="hero-feature-card">
+        <div class="hero-feature-card anim-reveal" data-delay="140">
           <img src="/static/images/signature-2in1-cup.jpg" alt="Signature 2-in-1 Coffee Cup with Surprise Gift" />
           <span class="eyebrow">Signature Invention</span>
           <h3 style="color:var(--cream);margin-bottom:6px;">Two Flavors. One Stacked Cup.</h3>
@@ -61,7 +61,7 @@ export function renderHomePage(root, { openQrSimulator, openCart }) {
           <h2>Bestselling Coffees</h2>
           <p>Handcrafted guest favorites from our 12-category digital menu.</p>
         </div>
-        <div class="cards-grid" id="home-bestsellers-grid">
+        <div class="cards-grid anim-stagger" id="home-bestsellers-grid">
           ${bestsellers.map(renderProductCard).join('')}
         </div>
         <div style="text-align:center;margin-top:30px;">
@@ -78,7 +78,7 @@ export function renderHomePage(root, { openQrSimulator, openCart }) {
           <h2>Our Special Café Experience</h2>
           <p>Step into four sensory corners designed for unhurried conversation, creativity, and comfort.</p>
         </div>
-        <div class="experience-grid">
+        <div class="experience-grid anim-stagger">
           <article class="corner-card">
             <img src="/static/images/photo-corner.jpg" alt="Vintage Photography Corner" loading="lazy" />
             <div class="corner-card-body">
@@ -160,7 +160,7 @@ export function renderHomePage(root, { openQrSimulator, openCart }) {
           <h2>Loved by Coffee &amp; Book Lovers</h2>
           <p>Real guest impressions from our vintage corners and 2-in-1 Signature Cup tastings.</p>
         </div>
-        <div class="experience-grid">
+        <div class="experience-grid anim-stagger">
           ${reviews
             .map(
               (fb) => `

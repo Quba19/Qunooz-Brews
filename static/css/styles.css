@@ -1484,3 +1484,249 @@ button, input, select, textarea {
     grid-template-columns: 120px 1fr 48px;
   }
 }
+
+
+/* =========================================================
+   Qunooz-Brews Logo Crest, Motion & Scroll Reveal System
+   ========================================================= */
+.brand-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E5B982, #B78350 65%, #7D4E2D);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.brand-cup-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brand-logo:hover .brand-crest {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 6px 20px rgba(183, 131, 80, 0.45);
+}
+
+.steam-line {
+  transform-origin: center bottom;
+  animation: qbSteamFloat 2.8s ease-in-out infinite;
+}
+
+.steam-line.s2 {
+  animation-delay: 0.55s;
+}
+
+.steam-line.s3 {
+  animation-delay: 1.1s;
+}
+
+.brand-logo:hover .steam-line {
+  animation-duration: 1.6s;
+}
+
+@keyframes qbSteamFloat {
+  0%, 100% {
+    transform: translateY(1.5px) scaleY(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+/* Route entrance */
+.app-root.route-enter {
+  animation: qbRouteIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qbRouteIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero cinematic drift & glow */
+.hero-bg {
+  animation: qbHeroDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes qbHeroDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+.hero-feature-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.hero-feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(229, 185, 130, 0.72);
+  box-shadow: 0 28px 60px rgba(10, 5, 3, 0.45);
+}
+
+.hero-feature-card img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-feature-card:hover img {
+  transform: scale(1.04);
+}
+
+.hero-metrics > div {
+  transition: transform 0.3s ease;
+}
+
+.hero-metrics > div:hover {
+  transform: translateY(-3px);
+}
+
+/* Tactile button sheen & lift */
+.btn-primary, .btn-secondary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-primary::after, .btn-secondary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after, .btn-secondary:hover::after {
+  left: 145%;
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(36, 23, 16, 0.2);
+}
+
+.btn-primary:active, .btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Signature cup floating motion */
+.stacked-cup-visual {
+  animation: qbFloatCup 4.2s ease-in-out infinite;
+}
+
+@keyframes qbFloatCup {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Corner & Coffee Card micro-interactions */
+.corner-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.corner-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px rgba(36, 23, 16, 0.16);
+}
+
+.corner-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.corner-card:hover img {
+  transform: scale(1.05);
+}
+
+.coffee-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--caramel);
+  box-shadow: 0 20px 40px rgba(36, 23, 16, 0.16);
+}
+
+/* Scroll reveal system */
+.qb-reveal-target {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+}
+
+.qb-reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal & Toast entrance */
+.modal-dialog {
+  animation: qbModalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qbModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast {
+  animation: qbToastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qbToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg,
+  .stacked-cup-visual,
+  .steam-line,
+  .ready-alert-banner,
+  .app-root.route-enter,
+  .modal-dialog,
+  .toast {
+    animation: none !important;
+  }
+  .qb-reveal-target {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

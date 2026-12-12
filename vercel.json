@@ -1,6 +1,12 @@
 {
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{database,static,backend}/**"
+    }
+  },
   "rewrites": [
-    { "source": "/static/(.*)", "destination": "/static/$1" },
-    { "source": "/(.*)", "destination": "/api/index" }
+    { "source": "/static/(.*)", "destination": "/api/index?__path=/static/$1" },
+    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" },
+    { "source": "/(.*)", "destination": "/api/index?__path=/$1" }
   ]
 }

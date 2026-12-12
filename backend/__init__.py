@@ -1,1 +1,1 @@
-"""THE COFFEE CORNER backend package."""
+"""Qunooz-Brews backend package."""

@@ -718,8 +718,8 @@ export function renderAdminDashboard(root) {
             ${[
               '/static/images/latte-art.jpg',
               '/static/images/espresso-classic.jpg',
-              '/static/images/iced-coffee.svg',
-              '/static/images/mocha-chocolate.svg',
+              '/static/images/iced-coffee.jpg',
+              '/static/images/mocha-chocolate.jpg',
               '/static/images/hero-coffee.jpg',
               '/static/images/signature-2in1-cup.jpg',
             ]

@@ -5,6 +5,7 @@ Reads environment variables safely on the server side only.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import secrets
 from pathlib import Path
@@ -26,6 +27,19 @@ def _load_dotenv(dotenv_path: Path) -> None:
             os.environ[key] = value
 
 
+def _resolve_app_secret() -> str:
+    explicit = os.environ.get("APP_SECRET", "").strip()
+    if explicit:
+        return explicit
+    # On serverless (e.g. Vercel), keep a deterministic deployment-scoped fallback so
+    # signed session tokens remain valid across separate cold-start instances.
+    vercel_seed = os.environ.get("VERCEL_PROJECT_ID") or os.environ.get("VERCEL_GIT_REPO_ID")
+    if os.environ.get("VERCEL") or vercel_seed:
+        seed = f"qunooz-brews:{vercel_seed or 'vercel-default'}"
+        return hashlib.sha256(seed.encode("utf-8")).hexdigest()
+    return secrets.token_hex(32)
+
+
 _load_dotenv(BASE_DIR / ".env")
 
 
@@ -38,8 +52,8 @@ class Settings:
     SCHEMA_PATH: Path = BASE_DIR / "database" / "schema_sqlite.sql"
     STATIC_DIR: Path = BASE_DIR / "static"
 
-    # Ephemeral fallback secret per server boot if APP_SECRET is not set
-    APP_SECRET: str = os.environ.get("APP_SECRET") or secrets.token_hex(32)
+    # Stable fallback on Vercel serverless; ephemeral per-boot locally if unset
+    APP_SECRET: str = _resolve_app_secret()
 
     GEMINI_API_KEY: str = os.environ.get("GEMINI_API_KEY", "").strip()
     GEMINI_MODEL: str = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"

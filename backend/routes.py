@@ -218,7 +218,7 @@ def handle_api_request(
 
         # ---- HEALTH & BOOTSTRAP ----
         if method == "GET" and path == "/api/health":
-            return 200, {"ok": True, "service": "THE COFFEE CORNER API", "gemini_configured": settings.gemini_configured}, "application/json", cookies_out
+            return 200, {"ok": True, "service": "Qunooz-Brews API", "gemini_configured": settings.gemini_configured}, "application/json", cookies_out
 
         if method == "GET" and path == "/api/bootstrap":
             cafe_cfg = get_cafe_settings(conn)

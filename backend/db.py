@@ -38,13 +38,13 @@ def init_db(db_path: Path | None = None, seed_demo: bool = True) -> None:
 def _seed_initial_data(conn: sqlite3.Connection) -> None:
     """Populate initial café settings, menu, tables, rewards, and demo records idempotently."""
     default_settings = {
-        "cafe_name": "THE COFFEE CORNER",
+        "cafe_name": "Qunooz-Brews",
         "tagline": "Vintage Soul. Smart Brewing.",
         "address": "24-B Heritage Arcade, Gulberg III, Lahore, Pakistan",
         "opening_hours": "Mon - Thu: 8:00 AM - 11:30 PM | Fri - Sun: 8:00 AM - 1:00 AM",
         "phone": "+92 300 555 0194",
-        "email": "hello@thecoffeecorner.pk",
-        "instagram": "@thecoffeecorner.pk",
+        "email": "hello@qunooz-brews.pk",
+        "instagram": "@qunooz.brews",
         "currency": "PKR",
         "signature_base_single_pkr": "650",
         "signature_base_double_pkr": "890",
@@ -55,6 +55,13 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
             "INSERT OR IGNORE INTO cafe_settings (key, value) VALUES (?, ?)",
             (k, v),
         )
+
+    # Upgrade legacy brand/image seed values in existing DBs cleanly
+    conn.execute("UPDATE cafe_settings SET value = 'Qunooz-Brews' WHERE key = 'cafe_name' AND value = 'THE COFFEE CORNER'")
+    conn.execute("UPDATE cafe_settings SET value = 'hello@qunooz-brews.pk' WHERE key = 'email' AND value = 'hello@thecoffeecorner.pk'")
+    conn.execute("UPDATE cafe_settings SET value = '@qunooz.brews' WHERE key = 'instagram' AND value = '@thecoffeecorner.pk'")
+    conn.execute("UPDATE products SET image_url = '/static/images/iced-coffee.jpg' WHERE image_url = '/static/images/iced-coffee.svg'")
+    conn.execute("UPDATE products SET image_url = '/static/images/mocha-chocolate.jpg' WHERE image_url = '/static/images/mocha-chocolate.svg'")
 
     # Seed Categories (all 12 required categories)
     categories_seed = [
@@ -126,13 +133,13 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
         (
             "spanish-latte", "Royal Spanish Latte", "royal-spanish-latte",
             "Our #1 bestseller: double ristretto folded into sweet condensed milk and velvet foam.",
-            750, "/static/images/iced-coffee.svg", 1, 1, ["Small", "Regular", "Large"],
+            750, "/static/images/iced-coffee.jpg", 1, 1, ["Small", "Regular", "Large"],
             "sweet", "medium", "sweet", 1, 1, 1, "#C98D56",
         ),
         (
             "mocha", "Belgian Dark Mocha", "belgian-dark-mocha",
             "70% Belgian dark chocolate melted into hot espresso and crowned with cocoa nibs.",
-            740, "/static/images/mocha-chocolate.svg", 1, 1, ["Small", "Regular", "Large"],
+            740, "/static/images/mocha-chocolate.jpg", 1, 1, ["Small", "Regular", "Large"],
             "chocolatey", "medium", "medium", 1, 1, 1, "#542E21",
         ),
         (
@@ -144,25 +151,25 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
         (
             "cold-coffee", "Hazelnut Frosted Cold Coffee", "hazelnut-frosted-cold-coffee",
             "Whipped chilled espresso blended with roasted Piedmont hazelnut cream.",
-            760, "/static/images/iced-coffee.svg", 0, 1, ["Regular", "Large"],
+            760, "/static/images/iced-coffee.jpg", 0, 1, ["Regular", "Large"],
             "creamy", "mild", "sweet", 1, 1, 1, "#9B6D47",
         ),
         (
             "iced-coffee", "Iced Brown Sugar Shaken Espresso", "iced-brown-sugar-espresso",
             "Double shot hand-shaken with muscovado syrup, cinnamon dust, and oat milk over ice.",
-            780, "/static/images/iced-coffee.svg", 0, 1, ["Regular", "Large"],
+            780, "/static/images/iced-coffee.jpg", 0, 1, ["Regular", "Large"],
             "spiced", "strong", "medium", 1, 1, 1, "#7F4D2F",
         ),
         (
             "iced-coffee", "Cold Brew Tonic Citrus", "cold-brew-tonic-citrus",
             "18-hour slow-steeped Ethiopian cold brew layered over botanical tonic and orange peel.",
-            670, "/static/images/iced-coffee.svg", 0, 1, ["Regular", "Large"],
+            670, "/static/images/iced-coffee.jpg", 0, 1, ["Regular", "Large"],
             "fruity", "strong", "low", 0, 0, 1, "#4F2B1D",
         ),
         (
             "hot-chocolate", "Victorian Spiced Hot Chocolate", "victorian-spiced-hot-chocolate",
             "Zero-caffeine rich dark cocoa whisked with cinnamon, nutmeg, and toasted marshmallow.",
-            660, "/static/images/mocha-chocolate.svg", 1, 0, ["Small", "Regular", "Large"],
+            660, "/static/images/mocha-chocolate.jpg", 1, 0, ["Small", "Regular", "Large"],
             "chocolatey", "mild", "sweet", 1, 0, 1, "#462319",
         ),
         (

@@ -9,7 +9,7 @@ export function renderExperiencePage(root) {
           Coffee, Books, Vinyl Music &amp; Timeless Portraits in One Place.
         </h1>
         <p style="color:var(--beige);margin:0;">
-          Every corner of THE COFFEE CORNER is thoughtfully styled with warm walnut, antique brass, soft Edison lighting, and smart QR table ordering so you never have to leave your moment.
+          Every corner of Qunooz-Brews is thoughtfully styled with warm walnut, antique brass, soft Edison lighting, and smart QR table ordering so you never have to leave your moment.
         </p>
       </div>
     </section>

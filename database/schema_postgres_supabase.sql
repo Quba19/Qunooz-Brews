@@ -1,4 +1,4 @@
--- THE COFFEE CORNER - PostgreSQL / Supabase Production Schema
+-- Qunooz-Brews - PostgreSQL / Supabase Production Schema
 -- Run this script in Supabase SQL Editor or psql to provision the cloud PostgreSQL database.
 
 CREATE TABLE IF NOT EXISTS users (

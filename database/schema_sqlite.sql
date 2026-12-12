@@ -1,4 +1,4 @@
--- THE COFFEE CORNER - SQLite Database Schema
+-- Qunooz-Brews - SQLite Database Schema
 -- Matches the PostgreSQL / Supabase schema structure for seamless portability
 
 PRAGMA foreign_keys = ON;

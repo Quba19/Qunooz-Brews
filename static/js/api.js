@@ -1,4 +1,4 @@
-// HTTP + SSE API Client for THE COFFEE CORNER
+// HTTP + SSE API Client for Qunooz-Brews
 
 const TOKEN_STORAGE_KEY = 'tcc_auth_token';
 
