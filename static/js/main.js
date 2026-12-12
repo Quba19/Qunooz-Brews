@@ -12,6 +12,7 @@ import { renderLoyaltyPage } from './components/loyaltyCard.js';
 import { renderMenuPage } from './components/menu.js';
 import { renderOrderTrackerPage } from './components/orderTracker.js';
 import { renderSignatureCupBuilder } from './components/signatureCup.js';
+import { renderStoryPage } from './components/story.js';
 import {
   closeModal,
   detectTableFromUrl,
@@ -270,6 +271,9 @@ function renderRoute() {
 
   if (path === '/') {
     renderHomePage(root, { openQrSimulator: openQrSimulatorModal, openCart: openCartDrawer });
+  } else if (path === '/story') {
+    activeRouteCleanup = renderStoryPage(root);
+    return;
   } else if (path === '/menu') {
     renderMenuPage(root);
   } else if (path === '/signature-cup') {

@@ -24,6 +24,7 @@ export function renderHomePage(root, { openQrSimulator, openCart }) {
           </p>
           <div class="hero-cta">
             <a href="#/menu" class="btn-primary">Explore Our Menu</a>
+            <a href="#/story" class="btn-outline-cream">Taste Autumn Story</a>
             <button type="button" class="btn-outline-cream" id="hero-order-now">Order Now</button>
             <button type="button" class="btn-outline-cream" id="hero-qr-sim">Scan Table QR</button>
           </div>

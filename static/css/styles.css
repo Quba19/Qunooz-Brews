@@ -1730,3 +1730,238 @@ button, input, select, textarea {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   Qunooz-Brews 8-State Scroll-Driven Story (#/story)
+   ========================================================= */
+body.story-mode {
+  background: #fbeee3;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+body.story-mode::-webkit-scrollbar {
+  display: none;
+}
+
+body.story-mode .demo-ribbon,
+body.story-mode .site-footer {
+  display: none;
+}
+
+.qb-story-track {
+  width: 1px;
+  pointer-events: none;
+}
+
+.qb-story-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  font-family: 'Marcellus', Georgia, serif;
+}
+
+.qb-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.qb-bg-sky {
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #fbeee3 0%, #f8e2d1 45%, #f0c9ae 100%);
+}
+
+.qb-bg-field {
+  inset: 0;
+  z-index: 1;
+  background: #e9a17c;
+  opacity: 0;
+}
+
+.qb-bg-prod {
+  inset: 0;
+  z-index: 2;
+  background: #f4d2bb;
+  opacity: 0;
+}
+
+.qb-headline {
+  z-index: 3;
+  margin: 0;
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 400;
+  color: #c8653f;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+.qb-headline-inner {
+  display: block;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1s cubic-bezier(0, 0, 0.58, 1) 120ms,
+    transform 1s cubic-bezier(0, 0, 0.58, 1) 120ms;
+}
+
+.qb-story-stage.is-ready .qb-headline-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.qb-headline-inner span {
+  display: block;
+}
+
+.qb-blends {
+  z-index: 3;
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 400;
+  color: #fff8f0;
+  line-height: 0.9;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.qb-mark {
+  z-index: 3;
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 400;
+  color: #5a2e1f;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.qb-dunes {
+  z-index: 4;
+  left: 50%;
+}
+
+.qb-sprite {
+  z-index: 5;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  transform-origin: center center;
+}
+
+.qb-ing-label {
+  z-index: 5;
+  font-family: 'Marcellus', Georgia, serif;
+  letter-spacing: 0.06em;
+  color: #5a2e1f;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+#qb-drop {
+  z-index: 6;
+}
+
+.qb-funnel {
+  z-index: 7;
+}
+
+.qb-z8 { z-index: 8; }
+.qb-z9 { z-index: 9; }
+.qb-z10 { z-index: 10; }
+.qb-z11 { z-index: 11; }
+.qb-z12 { z-index: 12; }
+
+.qb-story-cta {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 35;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.qb-story-hud {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 36;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+.qb-story-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(90, 46, 31, 0.14);
+  backdrop-filter: blur(8px);
+  padding: 10px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 46, 31, 0.2);
+}
+
+.qb-story-dot {
+  background: transparent;
+  border: none;
+  padding: 3px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.qb-story-dot span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(90, 46, 31, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.qb-story-dot.active span,
+.qb-story-dot:hover span {
+  background: #5a2e1f;
+  transform: scale(1.35);
+}
+
+.qb-story-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #5a2e1f;
+  background: rgba(251, 238, 227, 0.82);
+  border: 1px solid rgba(90, 46, 31, 0.2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .qb-story-hud {
+    right: 10px;
+  }
+  .qb-story-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-headline {
+    transition: none;
+  }
+}
